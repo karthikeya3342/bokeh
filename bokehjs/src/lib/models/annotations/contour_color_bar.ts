@@ -70,10 +70,10 @@ export class ContourColorBarView extends BaseColorBarView {
       ctx.restore()
     }
 
-    const multi_line = this._line_view.glyph
-    const nline = multi_line.data_size
+    const lines = this._line_view.glyph
+    const nline = lines.data_size
     if (nline > 0) {
-      assert("line" in multi_line.visuals && multi_line.visuals.line instanceof LineVector, "Expected vector line visuals")
+      assert("line" in lines.visuals && lines.visuals.line instanceof LineVector, "Expected vector line visuals")
       assert(levels.length == nline, "Inconsistent number of line contour levels")
       ctx.save()
       for (let i = 0; i < nline; i++) {
@@ -85,7 +85,7 @@ export class ContourColorBarView extends BaseColorBarView {
           ctx.moveTo(scaled_levels[i], bbox.bottom)
           ctx.lineTo(scaled_levels[i], bbox.top)
         }
-        multi_line.visuals.line.set_vectorize(ctx, i)
+        lines.visuals.line.set_vectorize(ctx, i)
         ctx.stroke()
       }
       ctx.restore()
