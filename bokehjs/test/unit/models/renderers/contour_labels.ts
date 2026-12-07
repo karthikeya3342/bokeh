@@ -59,6 +59,13 @@ describe("Contour labels", () => {
     expect(unsupported.attachments).to.be.equal([])
   })
 
+  it("rejects a custom geometry field before attaching labels", () => {
+    const {contour, line} = contours()
+    line.glyph = Geometry.create({geometry: {field: "line_shape"}, geometry_types: ["line"]})
+    expect(() => contour.add_labels()).to.throw(Error, /bound to the geometry field/)
+    expect(line.attachments).to.be.equal([])
+  })
+
   it("uses mapped paths and current levels, filters rows, and follows glyph state", async () => {
     const {plot, contour, source, line, x_range} = contours()
     const filter = IndexFilter.create({indices: [1, 2]})
